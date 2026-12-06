@@ -15,23 +15,22 @@
 
         /* 상단 조작 바 (인쇄 시 숨김) */
         .toolbar {
-            max-width: 1120px;
+            max-width: 1100px;
             margin: 0 auto 20px auto;
             background: #fff;
-            padding: 16px 22px;
+            padding: 14px 20px;
             border-radius: 10px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-        }
-        .toolbar-left, .toolbar-right {
-            display: flex;
-            align-items: center;
             flex-wrap: wrap;
             gap: 10px;
+        }
+        .toolbar-right {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
         .back-btn {
             text-decoration: none;
@@ -43,26 +42,6 @@
             background: #fff;
         }
         .back-btn:hover { background: #f1f3f5; }
-
-        .date-box {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.92rem;
-            font-weight: 700;
-        }
-        .date-paste-input {
-            width: 170px;
-            padding: 7px 10px;
-            border: 1px solid #adb5bd;
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 0.92rem;
-        }
-        .date-paste-input:focus {
-            outline: 2px solid #1971c2;
-            border-color: transparent;
-        }
 
         button {
             padding: 8px 16px;
@@ -77,9 +56,9 @@
         .btn-copy { background: #2b8a3e; color: #fff; }
         .btn-clear { background: #fff; color: #c92a2a; border: 1px solid #ffa8a8; }
 
-        /* A4 가로 인쇄 시트 영역 */
+        /* A4 가로 시트 미리보기 영역 */
         .sheet-container {
-            max-width: 1120px;
+            max-width: 1100px;
             margin: 0 auto;
             background: #fff;
             padding: 25px;
@@ -88,8 +67,18 @@
         }
         .print-area {
             width: 100%;
+            margin: 0 auto;
             background: #fff;
             color: #000;
+        }
+
+        /* 표 상단 왼쪽 운영 시간 안내 */
+        .top-info {
+            margin-bottom: 8px;
+            font-size: 12pt;
+            font-weight: 800;
+            color: #000;
+            text-align: left;
         }
 
         /* 주간 식단표 테이블 (월~금 5칸) */
@@ -102,10 +91,9 @@
         .meal-table th {
             background-color: #e9ecef;
             border: 2px solid #000;
-            padding: 14px 6px;
+            padding: 12px 6px;
             text-align: center;
         }
-        /* 제목 칸: 굵고 크게 강조 */
         .th-day {
             display: block;
             font-size: 18pt;
@@ -118,7 +106,27 @@
             font-size: 12.5pt;
             font-weight: 800;
             color: #111;
-            margin-top: 3px;
+            margin-top: 4px;
+            min-height: 22px;
+        }
+
+        /* 월요일 날짜 직접 붙여넣기 입력 칸 */
+        .monday-date-input {
+            width: 92%;
+            margin-top: 4px;
+            padding: 2px 4px;
+            font-family: inherit;
+            font-size: 12.5pt;
+            font-weight: 800;
+            color: #000;
+            text-align: center;
+            border: 1px dashed #888;
+            border-radius: 4px;
+            background: #fff;
+        }
+        .monday-date-input:focus {
+            outline: 2px solid #1971c2;
+            border-color: transparent;
         }
 
         /* 본문 통짜 칸 (메뉴 + 알러지 정보 동일 크기) */
@@ -148,15 +156,6 @@
             background: #fff;
         }
 
-        /* 하단 운영 시간 안내 */
-        .footer-info {
-            margin-top: 10px;
-            font-size: 11.5pt;
-            font-weight: 800;
-            color: #000;
-            text-align: right;
-        }
-
         /* 모바일 가로 스크롤 지원 */
         @media (max-width: 768px) {
             .sheet-container { overflow-x: auto; }
@@ -164,17 +163,22 @@
         }
 
         /* =========================================================
-           실제 A4 가로 흑백 인쇄 전용 스타일
+           실제 A4 가로 흑백 인쇄 전용 설정 (정중앙 정렬)
            ========================================================= */
         @page {
             size: A4 landscape;
-            margin: 8mm;
+            margin: 10mm;
         }
         @media print {
-            body {
+            html, body {
+                width: 100%;
+                height: 100%;
                 background: #fff !important;
                 padding: 0 !important;
                 margin: 0 !important;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -184,31 +188,36 @@
             .sheet-container {
                 box-shadow: none !important;
                 padding: 0 !important;
-                margin: 0 !important;
-                max-width: 100% !important;
-                width: 100% !important;
+                margin: 0 auto !important;
+                max-width: none !important;
+                width: 277mm !important; /* A4 가로(297mm) - 좌우여백(20mm) */
             }
             .print-area {
-                width: 100% !important;
-                height: 190mm !important;
+                width: 277mm !important;
+                height: 186mm !important; /* A4 세로(210mm) - 상하여백(24mm) */
+                margin: 0 auto !important;
                 display: flex;
                 flex-direction: column;
             }
             .meal-table {
                 flex: 1;
-                height: 100%;
+                width: 100% !important;
+                height: 100% !important;
             }
             .td-content {
                 height: auto !important;
             }
-            /* 인쇄 시 입력 박스 테두리/배경 투명화 및 글자 선명하게 출력 */
-            .content-input {
+            /* 인쇄 시 모든 입력 칸 테두리/배경 투명화 */
+            .monday-date-input, .content-input {
                 border: none !important;
                 background: transparent !important;
-                padding: 2px !important;
+                padding: 0 !important;
                 overflow: hidden !important;
+            }
+            .content-input {
                 font-size: 15pt !important;
             }
+            .monday-date-input::placeholder,
             .content-input::placeholder {
                 color: transparent !important;
             }
@@ -219,14 +228,7 @@
 
     <!-- 상단 조작 패널 (인쇄 시 숨김) -->
     <div class="toolbar">
-        <div class="toolbar-left">
-            <a href="../../" class="back-btn">← 목록으로</a>
-            <div class="date-box">
-                <span>월요일 날짜 붙여넣기:</span>
-                <input type="text" id="datePasteInput" class="date-paste-input"
-                       placeholder="예: 2026-12-07" oninput="handleDateInput(this.value)">
-            </div>
-        </div>
+        <a href="../../" class="back-btn">← 목록으로</a>
         <div class="toolbar-right">
             <button class="btn-clear" onclick="clearAll()">전체 비우기</button>
             <button class="btn-copy" onclick="copyJSON()">JSON 복사</button>
@@ -237,10 +239,16 @@
     <!-- 실제 A4 가로 인쇄 영역 -->
     <div class="sheet-container">
         <div class="print-area">
+            <div class="top-info">운영 시간: 11:40 ~ 13:30</div>
+
             <table class="meal-table">
                 <thead>
                     <tr>
-                        <th><span class="th-day">월요일</span><span class="th-date" id="date-0">-</span></th>
+                        <th>
+                            <span class="th-day">월요일</span>
+                            <input type="text" id="date-input-0" class="monday-date-input"
+                                   placeholder="날짜 붙여넣기" oninput="handleMondayPaste(this.value)">
+                        </th>
                         <th><span class="th-day">화요일</span><span class="th-date" id="date-1">-</span></th>
                         <th><span class="th-day">수요일</span><span class="th-date" id="date-2">-</span></th>
                         <th><span class="th-day">목요일</span><span class="th-date" id="date-3">-</span></th>
@@ -249,34 +257,29 @@
                 </thead>
                 <tbody>
                     <tr>
-                        <td class="td-content"><textarea class="content-input" id="cell-0" placeholder="월요일 식단 및 알러지 정보 입력" oninput="saveToLocal()"></textarea></td>
-                        <td class="td-content"><textarea class="content-input" id="cell-1" placeholder="화요일 식단 및 알러지 정보 입력" oninput="saveToLocal()"></textarea></td>
-                        <td class="td-content"><textarea class="content-input" id="cell-2" placeholder="수요일 식단 및 알러지 정보 입력" oninput="saveToLocal()"></textarea></td>
-                        <td class="td-content"><textarea class="content-input" id="cell-3" placeholder="목요일 식단 및 알러지 정보 입력" oninput="saveToLocal()"></textarea></td>
-                        <td class="td-content"><textarea class="content-input" id="cell-4" placeholder="금요일 식단 및 알러지 정보 입력" oninput="saveToLocal()"></textarea></td>
+                        <td class="td-content"><textarea class="content-input" id="cell-0" placeholder="월요일 식단 및 알러지 정보" oninput="saveToLocal()"></textarea></td>
+                        <td class="td-content"><textarea class="content-input" id="cell-1" placeholder="화요일 식단 및 알러지 정보" oninput="saveToLocal()"></textarea></td>
+                        <td class="td-content"><textarea class="content-input" id="cell-2" placeholder="수요일 식단 및 알러지 정보" oninput="saveToLocal()"></textarea></td>
+                        <td class="td-content"><textarea class="content-input" id="cell-3" placeholder="목요일 식단 및 알러지 정보" oninput="saveToLocal()"></textarea></td>
+                        <td class="td-content"><textarea class="content-input" id="cell-4" placeholder="금요일 식단 및 알러지 정보" oninput="saveToLocal()"></textarea></td>
                     </tr>
                 </tbody>
             </table>
-
-            <div class="footer-info">
-                운영 시간: 11:40 ~ 13:30
-            </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'rest8824_meal_print_v1';
+        const STORAGE_KEY = 'rest8824_meal_print_v2';
         let weekDates = ['', '', '', '', ''];
 
-        // 페이지 열릴 때 이전 입력 내용 복원
         window.onload = function() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved) {
                 try {
                     const data = JSON.parse(saved);
-                    if (data.baseDate) {
-                        document.getElementById('datePasteInput').value = data.baseDate;
-                        applyWeekDates(data.baseDate);
+                    if (data.mondayDate) {
+                        document.getElementById('date-input-0').value = data.mondayDate;
+                        calculateWeekDates(data.mondayDate);
                     }
                     if (Array.isArray(data.cells)) {
                         for (let i = 0; i < 5; i++) {
@@ -287,34 +290,36 @@
             }
         };
 
-        // "2026-12-07\n월요일" 형태를 붙여넣어도 YYYY-MM-DD만 정확히 추출
-        function handleDateInput(rawVal) {
-            const match = rawVal.match(/(\d{4}-\d{2}-\d{2})/);
-            if (match) {
-                const cleanDate = match[1];
-document.getElementById('datePasteInput').value = cleanDate;
-applyWeekDates(cleanDate);
+        // 월요일 칸에 "2026-12-07" 또는 "2026-12-07\n월요일" 붙여넣으면 날짜 추출 후 화~금 자동 계산
+코드를 사용할 때는 주의가 필요합니다.
+function handleMondayPaste(rawVal) {
+const match = rawVal.match(/(\d{4}-\d{2}-\d{2})/);
+if (match) {
+const cleanDate = match[1];
+document.getElementById('date-input-0').value = cleanDate;
+calculateWeekDates(cleanDate);
 saveToLocal();
 }
 }
-// 기준일(월요일)로부터 월~금 5일치 날짜 자동 계산
-function applyWeekDates(mondayStr) {
-const base = new Date(mondayStr + 'T00:00:00');
+function calculateWeekDates(mondayStr) {
+const parts = mondayStr.split('-').map(Number);
+if (parts.length !== 3) return;
+const base = new Date(parts[0], parts[1] - 1, parts[2]);
 if (isNaN(base.getTime())) return;
-for (let i = 0; i < 5; i++) {
-const d = new Date(base);
-d.setDate(base.getDate() + i);
+weekDates[0] = mondayStr;
+for (let i = 1; i < 5; i++) {
+const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + i);
 const yyyy = d.getFullYear();
 const mm = String(d.getMonth() + 1).padStart(2, '0');
 const dd = String(d.getDate()).padStart(2, '0');
-weekDates[i] = ${yyyy}-${mm}-${dd};
-document.getElementById(date-${i}).innerText = ${yyyy}-${mm}-${dd};
+const formatted = ${yyyy}-${mm}-${dd};
+weekDates[i] = formatted;
+document.getElementById(date-${i}).innerText = formatted;
 }
 }
-// 브라우저 자동 임시 저장 (재인쇄 대비)
 function saveToLocal() {
 const data = {
-baseDate: document.getElementById('datePasteInput').value.trim(),
+mondayDate: document.getElementById('date-input-0').value.trim(),
 cells: []
 };
 for (let i = 0; i < 5; i++) {
@@ -322,18 +327,18 @@ data.cells.push(document.getElementById(cell-${i}).value);
 }
 localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
-// 전체 입력 칸 초기화
 function clearAll() {
-if (!confirm('입력된 5일치 내용을 모두 비우시겠습니까?')) return;
-document.getElementById('datePasteInput').value = '';
+if (!confirm('입력된 내용을 모두 비우시겠습니까?')) return;
+document.getElementById('date-input-0').value = '';
 weekDates = ['', '', '', '', ''];
-for (let i = 0; i < 5; i++) {
+for (let i = 1; i < 5; i++) {
 document.getElementById(date-${i}).innerText = '-';
+}
+for (let i = 0; i < 5; i++) {
 document.getElementById(cell-${i}).value = '';
 }
 saveToLocal();
 }
-// 5일치 식단을 JSON 형식으로 클립보드에 복사
 function copyJSON() {
 const result = {};
 for (let i = 0; i < 5; i++) {
@@ -346,9 +351,8 @@ result[dateKey] = lines;
 }
 const jsonText = JSON.stringify(result, null, 2);
 navigator.clipboard.writeText(jsonText).then(() => {
-alert('이번 주 5일치 식단이 JSON 형식으로 클립보드에 복사되었습니다!\n원하는 JSON 파일에 그대로 붙여넣기(Ctrl+V) 하세요.');
+alert('이번 주 5일치 식단이 JSON 형식으로 복사되었습니다!\nJSON 파일에 그대로 붙여넣기(Ctrl+V) 하세요.');
 }).catch(() => {
-// 클립보드 권한 제한 시 대체 복사 창
 prompt('아래 내용을 복사(Ctrl+C)하세요:', jsonText);
 });
 }
