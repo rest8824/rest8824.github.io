@@ -1,1 +1,201 @@
-홈페이지 테스트
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rest8824의 유틸리티 자료실</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.6;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 30px 25px;
+        }
+        header {
+            border-bottom: 2px solid #212529;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        /* 카테고리 필터 버튼 */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+        .filter-btn {
+            padding: 6px 14px;
+            border: 1px solid #dee2e6;
+            background: #fff;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            color: #495057;
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { background: #f1f3f5; }
+        .filter-btn.active {
+            background: #212529;
+            color: #fff;
+            border-color: #212529;
+            font-weight: 600;
+        }
+
+        /* 게시판 리스트 테이블 */
+        .board-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .board-table th {
+            background-color: #f8f9fa;
+            border-top: 1px solid #dee2e6;
+            border-bottom: 1px solid #dee2e6;
+            padding: 12px 10px;
+            font-size: 0.85rem;
+            color: #495057;
+            font-weight: 600;
+        }
+        .board-table td {
+            border-bottom: 1px solid #eee;
+            padding: 14px 10px;
+            font-size: 0.95rem;
+            vertical-align: middle;
+        }
+        .board-table tbody tr {
+            cursor: pointer;
+            transition: background-color 0.12s;
+        }
+        .board-table tbody tr:hover {
+            background-color: #f1f5f9;
+        }
+
+        /* 열 너비 */
+        .col-no { width: 60px; text-align: center; color: #868e96; }
+        .col-cat { width: 95px; text-align: center; }
+        .col-date { width: 110px; text-align: center; color: #868e96; font-size: 0.85rem; }
+
+        /* 분류 배지 */
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .badge-prog { background: #e7f5ff; color: #1971c2; }
+        .badge-web  { background: #ebfbee; color: #2b8a3e; }
+        .badge-exam { background: #fff4e6; color: #d9480f; }
+
+        .post-title {
+            font-weight: 600;
+            color: #212529;
+            text-decoration: none;
+            display: block;
+        }
+        .post-desc {
+            font-size: 0.83rem;
+            color: #6c757d;
+            margin-top: 2px;
+        }
+
+        /* 모바일 반응형 처리 */
+        @media (max-width: 600px) {
+            .container { padding: 20px 15px; }
+            .col-no, .col-date { display: none; }
+            .col-cat { width: 80px; }
+            .board-table td { padding: 12px 6px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>rest8824의 유틸리티 자료실</h1>
+        <p>직접 만들고 사용하는 가벼운 프로그램과 웹 도구 모음</p>
+    </header>
+
+    <!-- 분류 필터 -->
+    <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterPosts('all', this)">전체</button>
+        <button class="filter-btn" onclick="filterPosts('prog', this)">프로그램</button>
+        <button class="filter-btn" onclick="filterPosts('web', this)">웹도구</button>
+        <button class="filter-btn" onclick="filterPosts('exam', this)">시험/학습</button>
+    </div>
+
+    <!-- 게시판 목록 -->
+    <table class="board-table">
+        <thead>
+            <tr>
+                <th class="col-no">번호</th>
+                <th class="col-cat">분류</th>
+                <th>제목</th>
+                <th class="col-date">등록일</th>
+            </tr>
+        </thead>
+        <tbody id="post-list">
+            <!-- 게시글 1: 돋보기 프로그램 -->
+            <tr data-category="prog" onclick="location.href='./pages/magnifier/'">
+                <td class="col-no">1</td>
+                <td class="col-cat"><span class="badge badge-prog">프로그램</span></td>
+                <td>
+                    <a href="./pages/magnifier/" class="post-title">가벼운 실시간 화면 돋보기 (Win32)</a>
+                    <div class="post-desc">무설치 단일 실행 파일 / 드래그 지원 / 1.0배~20.0배 확대</div>
+                </td>
+                <td class="col-date">2026-12-06</td>
+            </tr>
+
+            <!-- [참고용] 나중에 새 페이지를 추가할 때는 아래 주석처럼 <tr> 블록만 복사해서 위에 붙여넣으세요!
+            <tr data-category="web" onclick="location.href='./pages/meal/'">
+                <td class="col-no">2</td>
+                <td class="col-cat"><span class="badge badge-web">웹도구</span></td>
+                <td>
+                    <a href="./pages/meal/" class="post-title">식단표 A4 깔끔 인쇄기</a>
+                    <div class="post-desc">브라우저에서 바로 작성하고 A4 용지에 맞춰 인쇄</div>
+                </td>
+                <td class="col-date">2026-12-07</td>
+            </tr>
+            -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function filterPosts(category, btn) {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const rows = document.querySelectorAll('#post-list tr');
+        rows.forEach(row => {
+            if (category === 'all' || row.dataset.category === category) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
