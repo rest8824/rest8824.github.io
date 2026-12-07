@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학사 및 생활 달력</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- 왼쪽/상단: 종이 달력 영역 -->
+    <section class="calendar-section">
+      <header class="calendar-header">
+        <div class="month-title-wrap">
+          <h1 id="currentMonthTitle">2027년 3월</h1>
+        </div>
+        <div class="nav-buttons">
+          <button type="button" id="prevBtn" aria-label="이전 달">&lt;</button>
+          <button type="button" id="todayBtn" class="today-btn">오늘</button>
+          <button type="button" id="nextBtn" aria-label="다음 달">&gt;</button>
+        </div>
+      </header>
+
+      <div class="calendar-grid-wrap">
+        <div class="weekdays">
+          <div class="sun">일</div>
+          <div>월</div>
+          <div>화</div>
+          <div>수</div>
+          <div>목</div>
+          <div>금</div>
+          <div class="sat">토</div>
+        </div>
+        <div id="calendarDays" class="days-grid"></div>
+      </div>
+    </section>
+
+    <!-- 오른쪽/하단: 선택한 날짜 상세 정보 영역 -->
+    <aside class="detail-section">
+      <div class="detail-header">
+        <h2 id="selectedDateTitle">2027년 3월 2일 (화)</h2>
+        <div id="selectedBadges" class="badge-list"></div>
+      </div>
+
+      <div id="detailContent" class="detail-content">
+        <!-- JS로 동적 렌더링 -->
+      </div>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
