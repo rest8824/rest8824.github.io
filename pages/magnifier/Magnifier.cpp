@@ -372,6 +372,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
 // 역할: GUI 윈도우 프로그램의 시작점 (초기화 -> 트레이 등록 -> 메시지 루프 실행)
 // ----------------------------------------------------------------------------
 int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR pCmdLine, int) {
+	// 중복 실행 방지: 이미 켜져 있으면 아무 알림 없이 바로 종료
+	// (이름표(뮤텍스)를 만들어 두고, 이미 같은 이름표가 있으면 두 번째 실행이라고 판단함)
+	HANDLE hMutex = CreateMutexW(nullptr, TRUE, L"Local\\TrayMagnifier_SingleInstance");
+	if (GetLastError() == ERROR_ALREADY_EXISTS) {
+		if (hMutex) CloseHandle(hMutex);
+		return 0;
+	}
+
 	// 고해상도 모니터(125%, 150% 배율 등)에서 좌표가 어긋나지 않도록 DPI 인식 활성화
 	SetProcessDPIAware();
 	// 윈도우 Magnification(돋보기) 엔진 초기화
