@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<!-- 경로: page.html -->
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="robots" content="noindex">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>페이지 모음</title>
+    <link rel="stylesheet" href="assets/css/board.css">
+</head>
+
+<body data-show="hidden">
+
+    <div class="container">
+        <header>
+            <h1>페이지 모음</h1>
+            <p>메인 목록에 노출하지 않는 페이지</p>
+        </header>
+
+        <!-- 분류 필터(자동 생성) 및 검색창 -->
+        <div class="controls-bar">
+            <div class="filter-bar" id="filter-bar"></div>
+            <input type="text" id="search-box" class="search-input" placeholder="제목 또는 내용 검색...">
+        </div>
+
+        <!-- 게시판 목록 (data/posts.json 에서 자동 생성) -->
+        <table class="board-table">
+            <thead>
+                <tr>
+                    <th class="col-no">번호</th>
+                    <th class="col-cat">분류</th>
+                    <th>제목</th>
+                    <th class="col-date">등록일</th>
+                </tr>
+            </thead>
+            <tbody id="post-list"></tbody>
+        </table>
+        <div id="empty-msg" class="empty-msg"></div>
+    </div>
+
+    <script src="assets/js/board.js"></script>
+</body>
+
+</html>

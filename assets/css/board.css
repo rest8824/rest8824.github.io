@@ -1,0 +1,229 @@
+/* 게시판 목록 공용 스타일 (index.html, page.html 에서 사용) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+    line-height: 1.6;
+    padding: 20px 15px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 30px 25px;
+}
+
+header {
+    border-bottom: 2px solid #212529;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+/* 상단 컨트롤 바 (카테고리 필터 + 검색창) */
+.controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filter-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 6px 14px;
+    border: 1px solid #dee2e6;
+    background: #fff;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: #495057;
+    transition: all 0.15s;
+}
+
+.filter-btn:hover {
+    background: #f1f3f5;
+}
+
+.filter-btn.active {
+    background: #212529;
+    color: #fff;
+    border-color: #212529;
+    font-weight: 600;
+}
+
+.search-input {
+    padding: 6px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    width: 200px;
+    outline: none;
+    transition: border-color 0.15s;
+}
+
+.search-input:focus {
+    border-color: #212529;
+}
+
+/* 게시판 리스트 테이블 */
+.board-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.board-table th {
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    padding: 12px 10px;
+    font-size: 0.85rem;
+    color: #495057;
+    font-weight: 600;
+}
+
+.board-table td {
+    border-bottom: 1px solid #eee;
+    padding: 14px 10px;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+.board-table tbody tr {
+    cursor: pointer;
+    transition: background-color 0.12s;
+}
+
+.board-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* 열 너비 */
+.col-no {
+    width: 60px;
+    text-align: center;
+    color: #868e96;
+}
+
+.col-cat {
+    width: 95px;
+    text-align: center;
+}
+
+.col-date {
+    width: 110px;
+    text-align: center;
+    color: #868e96;
+    font-size: 0.85rem;
+}
+
+/* 분류 배지 (분류 키는 data/posts.json 의 categories 와 같은 이름: badge-키) */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: #f1f3f5;
+    color: #495057;
+}
+
+.badge-prog {
+    background: #e7f5ff;
+    color: #1971c2;
+}
+
+.badge-web {
+    background: #ebfbee;
+    color: #2b8a3e;
+}
+
+.badge-exam {
+    background: #fff4e6;
+    color: #d9480f;
+}
+
+.badge-game {
+    background: #fff0f6;
+    color: #c2255c;
+}
+
+.badge-dev {
+    background: #f3f0ff;
+    color: #5f3dc4;
+}
+
+.post-title {
+    font-weight: 600;
+    color: #212529;
+    text-decoration: none;
+    display: block;
+}
+
+.post-title:hover {
+    text-decoration: underline;
+}
+
+.post-desc {
+    font-size: 0.83rem;
+    color: #6c757d;
+    margin-top: 2px;
+}
+
+.empty-msg {
+    text-align: center;
+    padding: 30px 10px;
+    color: #868e96;
+    font-size: 0.9rem;
+    display: none;
+}
+
+/* 모바일 반응형 처리 */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 15px;
+    }
+
+    .col-no,
+    .col-date {
+        display: none;
+    }
+
+    .col-cat {
+        width: 80px;
+    }
+
+    .board-table td {
+        padding: 12px 6px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+}

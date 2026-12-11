@@ -43,7 +43,7 @@ async function init() {
     loadJson('./academic.json'),
     loadJson('./classes.json'),
     loadJson('./menu.json'),
-    loadJson('./schedule.json')
+    loadJson('./tasks.json')
   ]);
 
   state.data = { holidays, academic, classes, menu, schedule };

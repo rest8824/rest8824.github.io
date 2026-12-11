@@ -1,0 +1,59 @@
+{
+  "categories": {
+    "prog": "프로그램",
+    "game": "게임",
+    "web": "웹도구",
+    "dev": "개발/코드",
+    "exam": "시험/학습"
+  },
+  "posts": [
+    {
+      "title": "KeyClick (키클릭)",
+      "path": "programs/key-click-helper/key-click-helper.html",
+      "category": "prog",
+      "date": "2026-12-09",
+      "desc": "키보드 입력 및 마우스 클릭 유틸리티 (무설치 실행 파일 및 readme.txt 포함)",
+      "listed": true
+    },
+    {
+      "title": "LabCast 실습실 화면 공유",
+      "path": "programs/lab-screen-share/lab-screen-share.html",
+      "category": "prog",
+      "date": "2026-12-08",
+      "desc": "실습실에서 한 명의 화면을 여러 PC로 실시간 공유 (서버/클라이언트 실행 파일)",
+      "listed": true
+    },
+    {
+      "title": "CodeTrace",
+      "path": "programs/code-typing-practice/code-typing-practice.html",
+      "category": "prog",
+      "date": "2026-12-07",
+      "desc": "코드 타이핑 연습 프로그램 (무설치 실행 파일 및 사용설명서.txt 포함)",
+      "listed": true
+    },
+    {
+      "title": "실시간 화면 돋보기",
+      "path": "programs/screen-magnifier/screen-magnifier.html",
+      "category": "prog",
+      "date": "2026-12-06",
+      "desc": "무설치 단일 실행 파일 / 드래그 지원 / 1.0배~8.0배 확대",
+      "listed": true
+    },
+    {
+      "title": "학사 및 생활 달력",
+      "path": "web/school-calendar/school-calendar.html",
+      "category": "web",
+      "date": "2026-12-07",
+      "desc": "대한민국 공휴일, 폴리텍 시간표, 급식 메뉴 및 학사일정 조회 달력",
+      "listed": false
+    },
+    {
+      "title": "식단표 A4 인쇄기",
+      "path": "web/weekly-meal-print/weekly-meal-print.html",
+      "category": "web",
+      "date": "2026-12-06",
+      "desc": "브라우저에서 바로 작성하고 A4 용지에 맞춰 인쇄",
+      "listed": false
+    }
+  ]
+}
