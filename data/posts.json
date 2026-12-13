@@ -8,6 +8,14 @@
   },
   "posts": [
     {
+      "title": "Youtube Search (유튜브 검색 목록)",
+      "path": "programs/youtube-search/youtube-search.html",
+      "category": "prog",
+      "date": "2026-12-13",
+      "desc": "유튜브 검색 (무설치 실행 파일 및 사용설명서.txt 포함)",
+      "listed": true
+    },
+    {
       "title": "KeyClick (키클릭)",
       "path": "programs/key-click-helper/key-click-helper.html",
       "category": "prog",

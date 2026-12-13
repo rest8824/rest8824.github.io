@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- 경로: programs/youtube-search/youtube-search.html -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>유튜브 검색 목록</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.65;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 30px 25px;
+        }
+        .top-nav {
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #495057;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .back-btn:hover { background: #f1f3f5; }
+
+        .post-header {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e7f5ff;
+            color: #1971c2;
+            margin-bottom: 8px;
+        }
+        .post-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        .post-meta {
+            font-size: 0.85rem;
+            color: #868e96;
+        }
+
+        /* 다운로드 박스 */
+        .download-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #1971c2;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+        .download-btn:hover { background: #1864ab; }
+        .download-note {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: #495057;
+        }
+
+        /* 본문 설명 */
+        h2 {
+            font-size: 1.15rem;
+            margin: 22px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        li { margin-bottom: 6px; }
+        kbd {
+            background: #f1f3f5;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+        .alert-box {
+            background: #fff9db;
+            border-left: 4px solid #fcc419;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #495057;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* 본문 문단, 안내 상자 */
+        p { margin-bottom: 14px; }
+        .note-box {
+            background: #f1f3f5;
+            border-left: 4px solid #adb5bd;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #495057;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+        .note-box ul { margin: 6px 0 0; }
+        .note-box li { margin-bottom: 4px; }
+        .screenshot { max-width: 100%; border: 1px solid #dee2e6; border-radius: 8px; margin: 6px 0 18px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <a href="../../" class="back-btn">← 목록으로 돌아가기</a>
+    </div>
+
+    <div class="post-header">
+        <span class="badge">프로그램</span>
+        <h1>유튜브 검색 목록</h1>
+        <div class="post-meta">등록일: 2026-12-13 | 환경: Windows 10 / 11 64비트 (무설치 단일 실행 파일)</div>
+    </div>
+
+    <!-- 다운로드 영역 -->
+    <div class="download-box">
+        <!-- 실제 업로드한 zip 파일명과 href 이름을 꼭 맞춰주세요 -->
+        <a href="downloads/youtube-search.zip" download="youtube-search.zip" class="download-btn">프로그램 다운로드 (youtube-search.zip)</a>
+        <div class="download-note">압축을 풀고 youtube-search.exe 를 실행하세요. 사용설명서.txt 와 오픈소스-라이선스.txt 가 함께 들어 있습니다.</div>
+    </div>
+
+    <p>유튜브에서 검색하면 광고, 쇼츠, 관련 없는 영상, 같은 영상이 섞여 나와서 원하는 자료를 찾기 어려웠습니다. 그래서 검색 결과를 쇼츠 없이, 같은 영상은 하나만, 날짜순이나 조회수순으로 한눈에 볼 수 있게 만든 프로그램입니다. 영상을 더블클릭하면 웹 브라우저에서 유튜브 영상이 열립니다.</p>
+
+    <!-- 스크린샷을 넣으려면 같은 폴더에 youtube-search.png 를 올리고 아래 줄의 주석을 푸세요 -->
+    <!-- <img class="screenshot" src="youtube-search.png" alt="유튜브 검색 목록 실행 화면"> -->
+
+    <h2>주요 특징</h2>
+    <ul>
+        <li><strong>쇼츠 없이, 중복 없이:</strong> 검색 결과에서 쇼츠를 빼고, 같은 영상은 하나만 남겨 목록으로 보여 줍니다.</li>
+        <li><strong>끝까지 자동으로:</strong> 검색하면 끝날 때까지 알아서 더 받아 옵니다. 받는 동안 목록이 계속 늘어나고, [중지]로 언제든 멈출 수 있습니다. (최대 1000개)</li>
+        <li><strong>마음대로 정렬, 바로 찾기:</strong> 열 제목(제목, 채널, 올라온 시기, 길이, 조회수)을 눌러 정렬하고, 받아 둔 목록 안에서 글자로 바로 걸러 낼 수 있습니다.</li>
+        <li><strong>HTML로 저장:</strong> 지금 화면의 목록을 정렬과 찾기 기준 그대로 웹 페이지 파일로 저장합니다. 즐겨찾기나 기록처럼 쓸 수 있고, 제목을 누르면 유튜브 영상으로 이동합니다.</li>
+        <li><strong>로그인 없이 무설치:</strong> 로그인 없이 익명으로 검색하며, 설치 과정 없이 실행 파일 하나로 실행됩니다.</li>
+        <li><strong>편한 화면:</strong> 글자 크기 조절, 열 순서 바꾸기, 열 너비 조절을 할 수 있고, 창 크기와 배치는 다음 실행 때도 기억합니다.</li>
+    </ul>
+
+    <h2>사용 방법</h2>
+    <ul>
+        <li>검색어를 입력하고 <kbd>Enter</kbd> 또는 [검색]을 누릅니다.</li>
+        <li>목록에서 영상을 더블클릭하면 기본 웹 브라우저에서 열립니다.</li>
+        <li>열 제목을 누르면 정렬되고, 한 번 더 누르면 반대 방향이 됩니다. (처음에는 올라온 시기 최신 순)</li>
+        <li>글자 크기: <kbd>Ctrl</kbd> + 마우스 휠, 또는 <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd> (기본 크기)</li>
+        <li>[파일] - [HTML로 저장]으로 지금 목록을 파일로 저장합니다.</li>
+    </ul>
+
+    <div class="alert-box">
+        <strong>※ Windows PC 보호 창이 뜨는 경우:</strong><br>
+        개인 제작 실행 파일이므로 첫 실행 시 파란색 경고창이 나타날 수 있습니다. 창 왼쪽의 <strong>[추가 정보]</strong>를 누른 뒤 아래에 나타나는 <strong>[실행]</strong> 버튼을 클릭하시면 정상 실행됩니다.
+    </div>
+
+    <div class="note-box">
+        <strong>※ 알아 두세요</strong>
+        <ul>
+            <li>유튜브와 관계없는 개인이 만든 비공식 프로그램입니다. 유튜브가 제공하는 공식 방법이 아니라 검색 화면의 내용을 읽어 오는 방식이라, 유튜브 화면 구조가 바뀌면 일시적으로 동작하지 않을 수 있습니다.</li>
+            <li>로그인 없이 한국어, 한국 지역 기준으로 검색합니다. 같은 검색어도 때에 따라 결과가 조금 다를 수 있습니다.</li>
+            <li>영상은 유튜브 사이트에서 재생되므로 재생 중의 광고는 그대로 나옵니다.</li>
+            <li>이 프로그램은 만든 사람의 서버로 어떤 정보도 보내지 않습니다. 검색어는 유튜브로만 전송됩니다.</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>
