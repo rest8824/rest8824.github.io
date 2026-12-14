@@ -40,11 +40,11 @@
       "listed": true
     },
     {
-      "title": "실시간 화면 돋보기",
+      "title": "화면 돋보기",
       "path": "programs/screen-magnifier/screen-magnifier.html",
       "category": "prog",
       "date": "2026-12-06",
-      "desc": "무설치 단일 실행 파일 / 드래그 지원 / 1.0배~8.0배 확대",
+      "desc": "무설치 단일 실행 파일 / 드래그 지원 / 최대 8배 확대",
       "listed": true
     },
     {
