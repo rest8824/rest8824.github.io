@@ -8,6 +8,14 @@
   },
   "posts": [
     {
+      "title": "화면 가리개",
+      "path": "programs/screen-cover/screen-cover.html",
+      "category": "prog",
+      "date": "2026-12-15",
+      "desc": "화면에서 가리고 싶은 곳만 사각형으로 골라 덮는 프로그램입니다.",
+      "listed": true
+    },
+    {
       "title": "Youtube Search (유튜브 검색 목록)",
       "path": "programs/youtube-search/youtube-search.html",
       "category": "prog",

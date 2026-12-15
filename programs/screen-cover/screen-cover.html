@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- 경로: programs/screen-cover/screen-cover.html -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화면 가리개</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.65;
+            padding: 20px 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 30px 25px;
+        }
+        .top-nav {
+            margin-bottom: 20px;
+        }
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #495057;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .back-btn:hover { background: #f1f3f5; }
+
+        .post-header {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e7f5ff;
+            color: #1971c2;
+            margin-bottom: 8px;
+        }
+        .post-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+        .post-meta {
+            font-size: 0.85rem;
+            color: #868e96;
+        }
+
+        /* 다운로드 박스 */
+        .download-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .download-btn {
+            display: inline-block;
+            background: #1971c2;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+        .download-btn:hover { background: #1864ab; }
+        .download-note {
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: #495057;
+        }
+
+        /* 본문 설명 */
+        .intro {
+            margin-bottom: 8px;
+            color: #343a40;
+        }
+        h2 {
+            font-size: 1.15rem;
+            margin: 22px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        ul, ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        li { margin-bottom: 6px; }
+        kbd {
+            background: #f1f3f5;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+        .alert-box {
+            background: #fff9db;
+            border-left: 4px solid #fcc419;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #495057;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+        .info-box {
+            background: #f1f3f5;
+            border-left: 4px solid #868e96;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #495057;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <a href="../../" class="back-btn">← 목록으로 돌아가기</a>
+    </div>
+
+    <div class="post-header">
+        <span class="badge">프로그램</span>
+        <h1>화면 가리개</h1>
+        <div class="post-meta">등록일: 2026-12-15 | 환경: Windows 10 / 11 (무설치 단일 실행 파일)</div>
+    </div>
+
+    <!-- 다운로드 영역 -->
+    <div class="download-box">
+        <!-- 실제 업로드한 zip 파일명과 href 이름을 꼭 맞춰주세요 -->
+        <a href="downloads/screen-cover.zip" download="screen-cover.zip" class="download-btn">프로그램 다운로드 (screen-cover.zip)</a>
+        <div class="download-note">설치 없이 다운로드 후 바로 실행하면 창이 열리고, 닫거나 최소화하면 우측 하단 트레이 아이콘으로 숨어서 계속 작동합니다.</div>
+    </div>
+
+    <p class="intro">화면에서 가리고 싶은 곳만 사각형으로 골라 덮는 프로그램입니다. 밤에 흰 화면이 너무 눈부실 때, 웹 페이지의 광고나 추천 영상처럼 보고 싶지 않은 부분이 있을 때 쓰면 좋습니다. 덮은 곳 위에서도 마우스 클릭과 키보드 입력은 그대로 뒤쪽 프로그램으로 전달됩니다.</p>
+
+    <h2>주요 특징</h2>
+    <ul>
+        <li><strong>원하는 곳만 가리기:</strong> 화면에서 드래그해서 가릴 곳을 그립니다. 여러 곳을 그려도 되고, 보조 모니터까지 모든 모니터에서 쓸 수 있습니다.</li>
+        <li><strong>곳마다 진하기 조절:</strong> 10%, 20%, 30%, 50%, 70%, 90%, 100%(완전히 가림) 중에서 곳마다 따로 정할 수 있습니다. 눈부심만 줄일 때는 낮은 진하기를 권합니다.</li>
+        <li><strong>클릭은 그대로 통과:</strong> 가려 둔 곳 위에서도 클릭, 스크롤, 글자 입력이 평소처럼 동작합니다.</li>
+        <li><strong>그린 뒤에도 고치기:</strong> 손잡이를 끌어 크기를, 안쪽을 끌어 위치를 바꿀 수 있습니다. 방향키로 한 칸씩 미세 조정도 됩니다.</li>
+        <li><strong>저장하고 불러오기:</strong> 지금 가려 둔 상태를 저장해 두었다가, 사이트에 따라 골라서 불러올 수 있습니다.</li>
+        <li><strong>색 선택:</strong> 검정, 흰색 또는 원하는 색으로 덮을 수 있습니다. 윈도우 색상 필터(반전)를 쓰는 경우에는 흰색으로 덮으면 검게 보입니다.</li>
+        <li><strong>초경량 무설치:</strong> 별도 설치 없이 단일 실행 파일 하나로 실행되고, 설정은 자동으로 저장됩니다.</li>
+    </ul>
+
+    <h2>단축키</h2>
+    <ul>
+        <li><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Q</kbd> : 가리개 전체 켜기 / 끄기</li>
+        <li><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd> : 가릴 곳 그리기</li>
+    </ul>
+
+    <h2>사용 방법</h2>
+    <ol>
+        <li>프로그램을 실행하면 창이 열립니다. <strong>가릴 곳 그리기</strong> 버튼(또는 <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd>)을 누릅니다.</li>
+        <li>화면이 살짝 어두워지면 가리고 싶은 곳을 드래그해서 지정합니다. 취소하려면 <kbd>Esc</kbd>나 마우스 오른쪽 버튼을 누릅니다.</li>
+        <li>창의 <strong>진하기</strong> 칸에서 농도를 고릅니다. 목록에서 가릴 곳을 먼저 선택하고 바꾸면 그곳의 진하기가 바로 바뀝니다.</li>
+        <li>크기나 위치를 바꾸려면 목록에서 고르고 <strong>모양·위치 고치기</strong>를 누르거나 목록 항목을 더블클릭합니다. <kbd>Enter</kbd> 또는 더블클릭으로 확정하고, <kbd>Esc</kbd>로 취소합니다.</li>
+        <li>자주 쓰는 구성은 <strong>저장</strong> 칸의 "지금 상태 저장"으로 저장해 두고, 목록에서 골라 "불러오기"를 누르면 됩니다.</li>
+        <li>창을 닫거나(X) 최소화하면 프로그램이 끝나지 않고 트레이로 숨습니다. 다시 열려면 트레이 아이콘을 클릭하고, 완전히 끝내려면 트레이 아이콘을 우클릭해서 <strong>종료</strong>를 누릅니다.</li>
+    </ol>
+
+    <h2>알아 두세요</h2>
+    <ul>
+        <li>화면을 보호하거나 잠그는 프로그램이 아니라, 시선을 가리는 용도입니다. 가려진 상태에서도 뒤쪽 프로그램은 조작되므로 보안이 필요하면 <kbd>Win</kbd>+<kbd>L</kbd>을 사용하세요.</li>
+        <li>가린 곳은 화면 위의 고정된 위치입니다. 웹 페이지를 스크롤하면 내용은 움직이지만 가린 곳은 그대로이므로, 위치가 고정된 광고나 여백에 쓰는 것이 좋습니다.</li>
+        <li>가린 곳은 빈 화면이 되는 것이 아니라 위에 덮이는 것이라, 그 아래의 내용은 그대로 존재합니다.</li>
+        <li>독점 전체화면 게임 위에서는 덮개가 보이지 않을 수 있습니다.</li>
+        <li>단축키가 다른 프로그램과 겹치면 창 아래쪽에 "단축키가 중복 사용되어 실패했습니다"라고 알려 줍니다.</li>
+        <li>설정과 저장한 내용은 <kbd>%APPDATA%</kbd> 폴더의 <code>screen-cover.ini</code> 파일에 저장됩니다.</li>
+    </ul>
+
+    <div class="alert-box">
+        <strong>※ Windows PC 보호 창이 뜨는 경우:</strong><br>
+        개인 제작 실행 파일이므로 첫 실행 시 파란색 경고창이 나타날 수 있습니다. 창 왼쪽의 <strong>[추가 정보]</strong>를 누른 뒤 아래에 나타나는 <strong>[실행]</strong> 버튼을 클릭하시면 정상 실행됩니다.
+    </div>
+</div>
+
+</body>
+</html>
