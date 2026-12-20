@@ -1,7 +1,18 @@
-{
-  "2027-03-02": "1학기 개강",
-  "2027-04-19": "중간고사 기간",
-  "2027-05-14": "개교기념일",
-  "2027-06-14": "기말고사 기간",
-  "2027-11-15": "취업 80% 가능일"
-}
+[
+  { "start": "2027-03-03", "title": "훈련개시일 · 입학식", "note": "입학식, 연구실안전교육 각 2시간" },
+  { "start": "2027-04-19", "end": "2027-04-23", "title": "중간고사", "tentative": true },
+  { "start": "2027-05-21", "title": "체육대회", "tentative": true },
+  { "start": "2027-06-14", "end": "2027-06-18", "title": "기말고사", "tentative": true },
+  { "start": "2027-06-29", "title": "수업일수 50% 이상", "tentative": true },
+  { "start": "2027-06-30", "title": "조기취업 가능일", "tentative": true },
+  { "start": "2027-07-10", "end": "2027-08-17", "title": "하계방학", "noClass": true, "tentative": true },
+  { "start": "2027-08-18", "title": "2학기 개강", "tentative": true },
+  { "start": "2027-09-17", "title": "교과운영시간 70% 이상 · 기능사 필기면제 검정 가능", "tentative": true },
+  { "start": "2027-10-12", "end": "2027-10-15", "title": "중간/기말 통합고사", "tentative": true },
+  { "start": "2027-10-19", "title": "수업일수 80%", "tentative": true },
+  { "start": "2027-10-20", "title": "현장실습 가능일", "tentative": true },
+  { "start": "2027-11-24", "title": "1160시간 도달", "tentative": true },
+  { "start": "2027-12-01", "title": "교과운영수업 종료", "tentative": true },
+  { "start": "2027-12-02", "end": "2028-02-03", "title": "동계방학", "noClass": true, "tentative": true },
+  { "start": "2028-02-04", "title": "수료식", "tentative": true }
+]

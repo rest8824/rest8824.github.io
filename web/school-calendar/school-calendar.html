@@ -3,51 +3,78 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-    <meta name="robots" content="noindex">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>학사 및 생활 달력</title>
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>학사 · 생활 달력</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <!-- 왼쪽/상단: 종이 달력 영역 -->
-    <section class="calendar-section">
-      <header class="calendar-header">
-        <div class="month-title-wrap">
-          <h1 id="currentMonthTitle">2027년 3월</h1>
-        </div>
-        <div class="nav-buttons">
-          <button type="button" id="prevBtn" aria-label="이전 달">&lt;</button>
-          <button type="button" id="todayBtn" class="today-btn">오늘</button>
-          <button type="button" id="nextBtn" aria-label="다음 달">&gt;</button>
-        </div>
-      </header>
-
-      <div class="calendar-grid-wrap">
-        <div class="weekdays">
-          <div class="sun">일</div>
-          <div>월</div>
-          <div>화</div>
-          <div>수</div>
-          <div>목</div>
-          <div>금</div>
-          <div class="sat">토</div>
-        </div>
-        <div id="calendarDays" class="days-grid"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>학사 · 생활 달력</h1>
+        <p id="deptName" class="dept"></p>
       </div>
+      <div class="month-nav">
+        <button type="button" id="prevBtn" class="icon-btn" aria-label="이전 달">‹</button>
+        <label class="month-pick" title="월 선택">
+          <span id="monthTitle" class="month-title">2027년 3월</span>
+          <input type="month" id="monthInput" aria-label="월 선택" />
+        </label>
+        <button type="button" id="nextBtn" class="icon-btn" aria-label="다음 달">›</button>
+        <button type="button" id="todayBtn" class="today-btn">오늘</button>
+      </div>
+    </header>
+
+    <section class="calendar" aria-label="월간 달력">
+      <div class="weekdays" aria-hidden="true">
+        <div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="sat">토</div>
+      </div>
+      <div id="calendarDays" class="days" role="grid"></div>
     </section>
 
-    <!-- 오른쪽/하단: 선택한 날짜 상세 정보 영역 -->
-    <aside class="detail-section">
-      <div class="detail-header">
-        <h2 id="selectedDateTitle">2027년 3월 2일 (화)</h2>
-        <div id="selectedBadges" class="badge-list"></div>
-      </div>
+    <ul class="legend" aria-label="범례">
+      <li><i class="lg lg-academic"></i>학사일정</li>
+      <li><i class="lg lg-task"></i>과제</li>
+      <li><i class="lg lg-field"></i>현장학습</li>
+      <li><i class="lg lg-tour"></i>견학</li>
+      <li><i class="lg lg-exam"></i>시험</li>
+      <li><i class="lg lg-menu"></i>식단</li>
+    </ul>
 
-      <div id="detailContent" class="detail-content">
-        <!-- JS로 동적 렌더링 -->
-      </div>
-    </aside>
+    <section class="month-list" aria-labelledby="monthListTitle">
+      <h2 id="monthListTitle">이번 달 일정</h2>
+      <ul id="monthList"></ul>
+    </section>
+  </main>
+
+  <!-- 날짜 상세 모달 -->
+  <div id="modal" class="modal" hidden>
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+      <div class="grabber" aria-hidden="true"></div>
+      <header class="sheet-head">
+        <button type="button" id="mPrev" class="icon-btn" aria-label="전날">‹</button>
+        <div class="sheet-title">
+          <h2 id="mTitle"></h2>
+          <div id="mBadges" class="badges"></div>
+        </div>
+        <button type="button" id="mNext" class="icon-btn" aria-label="다음날">›</button>
+        <button type="button" id="mClose" class="icon-btn close" aria-label="닫기">×</button>
+      </header>
+      <nav class="tabs" role="tablist" aria-label="상세 정보">
+        <button type="button" role="tab" id="tab-events" data-tab="events">일정<span class="count"></span></button>
+        <button type="button" role="tab" id="tab-timetable" data-tab="timetable">시간표<span class="count"></span></button>
+        <button type="button" role="tab" id="tab-menu" data-tab="menu">식단<span class="count"></span></button>
+      </nav>
+      <div id="panel" class="panel" role="tabpanel" tabindex="0"></div>
+      <footer class="sheet-foot">
+        <button type="button" id="mToday" class="link-btn" hidden>오늘로 이동</button>
+      </footer>
+    </div>
   </div>
 
   <script src="script.js"></script>
