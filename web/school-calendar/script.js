@@ -7,7 +7,7 @@
   const SITE_MENU_URL = 'https://www.kopo.ac.kr/kangseo/index.do';
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const WEEK_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-  const TYPE_COLOR = { '과제': 'var(--t-task)', '현장학습': 'var(--t-field)', '견학': 'var(--t-tour)', '시험': 'var(--t-exam)' };
+  const EVENT_COLOR = 'var(--task)';
   const DDAY_TYPES = new Set(['과제', '현장학습', '견학', '시험']);
   const DEFAULT_BELLS = {
     1: ['09:00', '09:50'], 2: ['10:00', '10:50'], 3: ['11:00', '11:50'],
@@ -39,7 +39,7 @@
     lastFocus: null,
     closeTimer: null,
     ticker: null,
-    data: { holidays: {}, academic: { items: [], byDate: {} }, events: {}, menu: {}, tt: null, overrides: {} }
+    data: { holidays: {}, academic: { items: [], byDate: {} }, events: {}, menu: {}, tt: null }
   };
 
   /* ---------- 데이터 로드 ---------- */
@@ -103,19 +103,12 @@
   }
 
   function normalizeTimetable(raw) {
-    const tt = { department: '', notice: '', bells: { ...DEFAULT_BELLS }, lunch: [4], terms: [] };
+    const tt = { notice: '', bells: { ...DEFAULT_BELLS }, lunch: [5], days: {} };
     if (!raw) return tt;
-    tt.department = raw.department || '';
     tt.notice = raw.notice || '';
     if (raw.bells) tt.bells = { ...raw.bells };
     if (Array.isArray(raw.lunch)) tt.lunch = raw.lunch.map(Number);
-    tt.terms = (Array.isArray(raw.terms) ? raw.terms : []).filter((t) => t && t.start && t.end).map((t) => ({ ...t }));
-    for (const t of tt.terms) {
-      if (!t.week && t.sameAs) {
-        const src = tt.terms.find((x) => x.name === t.sameAs);
-        if (src && src.week) t.week = src.week;
-      }
-    }
+    if (raw.days && typeof raw.days === 'object') tt.days = raw.days;
     return tt;
   }
 
@@ -129,31 +122,26 @@
   }
 
   function buildTimetable(dateStr) {
-    const { tt, overrides, holidays, academic } = state.data;
-    const d = parse(dateStr);
-    const dow = d.getDay();
-    const weekend = dow === 0 || dow === 6;
-    const ov = overrides[dateStr] || null;
-    const term = tt.terms.find((t) => dateStr >= t.start && dateStr <= t.end) || null;
-    const result = { rows: [], count: 0, first: '', last: '', reason: '', note: ov && ov.note ? ov.note : '', term };
+    const { tt, holidays, academic } = state.data;
+    const dow = parse(dateStr).getDay();
+    const entry = tt.days[dateStr];
+    const result = { rows: [], count: 0, first: '', last: '', reason: '' };
 
-    let lessons = [];
-    const explicit = ov && (Array.isArray(ov.replace) || Array.isArray(ov.add));
-    if (ov && ov.off) {
-      result.reason = typeof ov.off === 'string' ? ov.off : '휴강';
-    } else if (!explicit && weekend) {
+    const lessons = [];
+    if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+      for (const [per, v] of Object.entries(entry)) {
+        const arr = Array.isArray(v) ? v : [v];
+        lessons.push({ periods: per, subject: arr[0] || '', teacher: arr[1] || '', room: arr[2] || '' });
+      }
+      if (!lessons.length) result.reason = '수업이 없는 날입니다.';
+    } else if (dow === 0 || dow === 6) {
       result.reason = '주말에는 수업이 없습니다.';
-    } else if (!explicit && holidays[dateStr]) {
+    } else if (holidays[dateStr]) {
       result.reason = `${holidays[dateStr]} · 수업이 없는 날입니다.`;
-    } else if (!explicit && (academic.byDate[dateStr] || []).some((a) => a.noClass)) {
-      const a = academic.byDate[dateStr].find((x) => x.noClass);
-      result.reason = `${a.title} · 수업이 없는 기간입니다.`;
-    } else if (!explicit && !term) {
-      result.reason = '등록된 시간표가 없는 기간입니다.';
+    } else if ((academic.byDate[dateStr] || []).some((a) => a.noClass)) {
+      result.reason = `${academic.byDate[dateStr].find((x) => x.noClass).title} · 수업이 없는 기간입니다.`;
     } else {
-      const base = term && term.week ? term.week[WEEK_KEYS[dow]] || [] : [];
-      lessons = ov && Array.isArray(ov.replace) ? ov.replace.slice() : base.slice();
-      if (ov && Array.isArray(ov.add)) lessons = lessons.concat(ov.add);
+      result.reason = '아직 시간표가 등록되지 않은 날입니다.';
     }
 
     const rows = [];
@@ -163,7 +151,7 @@
       rows.push({
         kind: 'class', a: r[0], b: r[1],
         start: tt.bells[r[0]][0], end: tt.bells[r[1]][1],
-        subject: l.subject || '', room: l.room || '', teacher: l.teacher || '', note: l.note || ''
+        subject: l.subject || '', room: l.room || '', teacher: l.teacher || ''
       });
     }
     rows.sort((x, y) => x.a - y.a);
@@ -176,7 +164,9 @@
         if (g && n === g[g.length - 1] + 1) g.push(n); else groups.push([n]);
       }
       for (const g of groups) {
-        rows.push({ kind: 'lunch', a: g[0], b: g[g.length - 1], start: tt.bells[g[0]][0], end: tt.bells[g[g.length - 1]][1] });
+        const lastEnd = tt.bells[g[g.length - 1]][1];
+        const next = rows.filter((r) => r.kind === 'class' && toMin(r.start) >= toMin(lastEnd)).map((r) => r.start).sort()[0];
+        rows.push({ kind: 'lunch', a: g[0], b: g[g.length - 1], start: tt.bells[g[0]][0], end: next || lastEnd });
       }
       rows.sort((x, y) => toMin(x.start) - toMin(y.start));
       const classRows = rows.filter((r) => r.kind === 'class');
@@ -256,39 +246,36 @@
     if (dow === 6) cell.classList.add('sat');
     if (info.holiday) cell.classList.add('holiday');
     if (dateStr === today) cell.classList.add('is-today');
-    if (dateStr === state.selected) cell.classList.add('is-selected');
+    if (dateStr === state.selected && state.modalOpen) cell.classList.add('is-selected');
 
     let html = `<span class="day-num">${date.getDate()}</span>`;
-    if (info.holiday) html += `<span class="lbl lbl-holiday">${esc(info.holiday)}</span>`;
 
     info.academic.slice(0, 2).forEach((a, idx) => {
-      const single = a.start === a.end;
-      const showText = single || dateStr === a.start || dow === 0 || date.getDate() === 1;
-      const cls = `lbl lbl-academic${a.tentative ? ' tentative' : ''}${idx > 0 ? ' extra' : ''}${showText ? '' : ' cont'}`;
-      html += `<span class="${cls}" title="${esc(a.title)}">${showText ? esc(a.title) : '&nbsp;'}</span>`;
+      const range = a.start !== a.end;
+      const isStart = !range || dateStr === a.start || dow === 0;
+      const isEnd = !range || dateStr === a.end || dow === 6;
+      const cls = `lbl lbl-academic${range ? ' range' : ''}${isStart ? ' is-start' : ''}${isEnd ? ' is-end' : ''}${idx > 0 ? ' extra' : ''}`;
+      html += `<span class="${cls}" title="${esc(a.title)}">${isStart ? esc(a.title) : '&nbsp;'}</span>`;
     });
 
+    if (info.holiday) html += `<span class="lbl lbl-holiday">${esc(info.holiday)}</span>`;
+
     info.events.slice(0, 2).forEach((e) => {
-      html += `<span class="lbl lbl-event" style="--tc:${TYPE_COLOR[e.type] || 'var(--t-etc)'}" title="${esc(e.title)}">${esc(e.title)}</span>`;
+      html += `<span class="lbl lbl-event" style="--tc:${EVENT_COLOR}" title="${esc(e.title)}">${esc(e.title)}</span>`;
     });
     if (info.events.length > 2) html += `<span class="lbl lbl-more">+${info.events.length - 2}건 더</span>`;
 
     const dots = [];
-    if (info.academic.length) dots.push('var(--academic)');
-    [...new Set(info.events.map((e) => e.type))].forEach((t) => dots.push(TYPE_COLOR[t] || 'var(--t-etc)'));
-    if (info.menuMain.length) dots.push('var(--menu)');
+    if (info.academic.length) dots.push('var(--accent)');
+    if (info.events.length) dots.push(EVENT_COLOR);
     html += `<div class="dots" aria-hidden="true">${dots.map((c) => `<i class="dot" style="--c:${c}"></i>`).join('')}</div>`;
 
-    if (info.menuMain.length) {
-      html += `<div class="cell-menu" data-open-tab="menu" title="식단 보기">${esc(info.menuMain.slice(0, 4).join(' · '))}</div>`;
-    }
     cell.innerHTML = html;
 
     const parts = [`${date.getMonth() + 1}월 ${date.getDate()}일 ${WD[dow]}요일`];
     if (info.holiday) parts.push(info.holiday);
     info.academic.forEach((a) => parts.push(a.title));
     if (info.events.length) parts.push(`일정 ${info.events.length}건`);
-    if (info.menuMain.length) parts.push('식단 있음');
     cell.setAttribute('aria-label', parts.join(', '));
     return cell;
   }
@@ -308,11 +295,11 @@
     for (const a of academic.items) {
       if (a.end < first || a.start > last) continue;
       const label = a.start === a.end ? md(a.start) : `${md(a.start)} ~ ${md(a.end)}`;
-      rows.push({ date: a.start < first ? first : a.start, label, title: a.title + (a.tentative ? ' (예정)' : ''), kind: '학사', color: 'var(--academic)', order: 1 });
+      rows.push({ date: a.start < first ? first : a.start, label, title: a.title + (a.tentative ? ' (예정)' : ''), kind: '학사', color: 'var(--accent)', order: 1 });
     }
     for (const [d, list] of Object.entries(events)) {
       if (d < first || d > last) continue;
-      list.forEach((e) => rows.push({ date: d, label: md(d) + (e.time ? ` ${e.time}` : ''), title: e.title, kind: e.type, color: TYPE_COLOR[e.type] || 'var(--t-etc)', order: 2 }));
+      list.forEach((e) => rows.push({ date: d, label: md(d) + (e.time ? ` ${e.time}` : ''), title: e.title, kind: e.type, color: EVENT_COLOR, order: 2 }));
     }
     rows.sort((a, b) => a.date.localeCompare(b.date) || a.order - b.order);
 
@@ -390,7 +377,7 @@
     const counts = {
       events: evCount ? String(evCount) : '',
       timetable: info.tt.count ? `${info.tt.count}교시` : '',
-      menu: info.menuMain.length ? '●' : ''
+      menu: ''
     };
     document.querySelectorAll('.tabs [role="tab"]').forEach((b) => {
       const t = b.dataset.tab;
@@ -403,7 +390,7 @@
     panel.setAttribute('aria-labelledby', `tab-${state.tab}`);
     panel.innerHTML = state.tab === 'timetable' ? renderTimetable(info) : state.tab === 'menu' ? renderMenu(info) : renderEvents(info);
     panel.scrollTop = 0;
-    $('#mToday').hidden = state.selected === today;
+    $('#mToday').disabled = state.selected === today;
     applyNow();
   }
 
@@ -418,7 +405,7 @@
       const sub = [];
       if (total > 1) sub.push(`${md(a.start)} ~ ${md(a.end)} · ${idx}일째 (총 ${total}일)`);
       if (a.note) sub.push(esc(a.note));
-      items.push(`<li class="item${a.tentative ? ' tentative' : ''}" style="--c:var(--academic)">
+      items.push(`<li class="item${a.tentative ? ' tentative' : ''}" style="--c:var(--accent)">
         <span class="pill">학사</span>
         <span class="item-title">${esc(a.title)}${a.tentative ? '<span class="tag-tent">(예정)</span>' : ''}</span>
         <span></span>
@@ -428,7 +415,7 @@
     info.events.forEach((e) => {
       const sub = [e.time, e.place, e.note].filter(Boolean).map(esc).join(' · ');
       const dd = DDAY_TYPES.has(e.type) ? ddayText(info.dateStr) : '';
-      items.push(`<li class="item" style="--c:${TYPE_COLOR[e.type] || 'var(--t-etc)'}">
+      items.push(`<li class="item" style="--c:${EVENT_COLOR}">
         <span class="pill">${esc(e.type)}</span>
         <span class="item-title">${esc(e.title)}</span>
         <span class="dday">${dd}</span>
@@ -436,7 +423,7 @@
       </li>`);
     });
     if (!items.length) {
-      return '<div class="empty-box"><p class="big">등록된 일정이 없습니다</p><p>과제나 행사가 생기면 events.json에 추가하세요.</p></div>';
+      return '<div class="empty-box"><p class="big">등록된 일정이 없습니다</p><p>과제나 행사가 생기면 tasks.json에 추가하세요.</p></div>';
     }
     return `<ul class="list">${items.join('')}</ul>`;
   }
@@ -448,28 +435,26 @@
     const t = info.tt;
     let html = '';
     if (tt.notice) html += `<div class="notice">${esc(tt.notice)}</div>`;
-    if (t.note) html += `<div class="note-chip">${esc(t.note)}</div>`;
 
     if (!t.rows.length) {
-      const msg = t.reason || '수업이 없습니다.';
-      return `${html}<div class="empty-box"><p class="big">수업 없음</p><p>${esc(msg)}</p></div>`;
+      return `${html}<div class="empty-box"><p class="big">수업 없음</p><p>${esc(t.reason || '수업이 없습니다.')}</p></div>`;
     }
 
-    html += `<div class="tt-summary"><strong>${t.count}교시 수업</strong><span>${t.first} ~ ${t.last}${t.term ? ` · ${esc(t.term.name || '')}` : ''}</span></div>`;
+    html += `<div class="tt-summary"><strong>${t.count}교시 수업</strong><span>${t.first} ~ ${t.last}</span></div>`;
     html += '<ol class="tl">';
     for (const r of t.rows) {
+      const time = `<div class="tl-time"><b>${r.start}</b>${r.end}</div>`;
       if (r.kind === 'lunch') {
-        html += `<li class="lunch" data-s="${toMin(r.start)}" data-e="${toMin(r.end)}">
-          <div class="tl-time"><b>${r.start}</b>${r.end}</div>
-          <div class="tl-card"><div class="tl-subject">중식</div></div></li>`;
+        const body = info.menuMain.length
+          ? `<button type="button" class="lunch-more" data-goto="menu">메뉴 보기</button>`
+          : `<a class="lunch-more" href="${SITE_MENU_URL}" target="_blank" rel="noopener">식단 정보 보러가기 ↗</a>`;
+        html += `<li class="lunch" data-s="${toMin(r.start)}" data-e="${toMin(r.end)}">${time}<div class="tl-card"><div class="tl-subject">점심</div>${body}</div></li>`;
       } else {
-        const meta = [r.room, r.teacher].filter(Boolean).map(esc).join(' · ');
-        html += `<li data-s="${toMin(r.start)}" data-e="${toMin(r.end)}">
-          <div class="tl-time"><b>${r.start}</b>${r.end}</div>
+        const meta = [r.teacher, r.room].filter(Boolean).map(esc).join(' · ');
+        html += `<li data-s="${toMin(r.start)}" data-e="${toMin(r.end)}">${time}
           <div class="tl-card">
             <div class="tl-subject">${esc(r.subject)}</div>
             ${meta ? `<div class="tl-meta">${meta}</div>` : ''}
-            ${r.note ? `<div class="tl-meta">${esc(r.note)}</div>` : ''}
             <div class="tl-period">${periodLabel(r)}</div>
           </div></li>`;
       }
@@ -480,7 +465,7 @@
   function renderMenu(info) {
     if (!info.menuMain.length) {
       return `<div class="empty-box">
-        <p class="big">등록된 식단이 없습니다</p>
+        <p class="big">등록된 점심 메뉴가 없습니다</p>
         <p>강서캠퍼스 홈페이지에서 확인하세요.<br>강서캠퍼스 &gt; 캠퍼스 생활 &gt; 식단 정보</p>
         <a class="btn-link" href="${SITE_MENU_URL}" target="_blank" rel="noopener">식단 정보 보러가기</a>
       </div>`;
@@ -553,6 +538,10 @@
       if (b) openModal(b.dataset.date, 'events');
     });
 
+    $('#panel').addEventListener('click', (e) => {
+      const g = e.target.closest('[data-goto]');
+      if (g) { state.tab = g.dataset.goto; renderModal(); }
+    });
     $('#mPrev').addEventListener('click', () => shiftDay(-1));
     $('#mNext').addEventListener('click', () => shiftDay(1));
     $('#mClose').addEventListener('click', closeModal);
@@ -578,7 +567,7 @@
       if (e.key === 'ArrowLeft' && !e.target.closest('.tabs')) shiftDay(-1);
       if (e.key === 'ArrowRight' && !e.target.closest('.tabs')) shiftDay(1);
       if (e.key === 'Tab') {
-        const f = [...$('.sheet').querySelectorAll('button:not([hidden]), a[href], [tabindex="0"]')].filter((el) => el.offsetParent !== null);
+        const f = [...$('.sheet').querySelectorAll('button:not([hidden]):not(:disabled), a[href], [tabindex="0"]')].filter((el) => el.offsetParent !== null);
         if (!f.length) return;
         const firstEl = f[0];
         const lastEl = f[f.length - 1];
@@ -616,17 +605,16 @@
 
   /* ---------- 시작 ---------- */
   async function init() {
-    const names = ['holidays', 'academic', 'events', 'menu', 'timetable', 'timetable-overrides'];
+    const names = ['holidays', 'academic', 'tasks', 'meals', 'timetable'];
     const res = await Promise.all(names.map((n) => loadJson(`./${n}.json`)));
-    const [holidays, academic, events, menu, timetable, overrides] = res.map((r) => r.data);
+    const [holidays, academic, events, menu, timetable] = res.map((r) => r.data);
 
     state.data = {
       holidays: holidays && typeof holidays === 'object' ? holidays : {},
       academic: normalizeAcademic(academic),
       events: normalizeEvents(events),
       menu: normalizeMenu(menu),
-      tt: normalizeTimetable(timetable),
-      overrides: overrides && typeof overrides === 'object' ? overrides : {}
+      tt: normalizeTimetable(timetable)
     };
 
     const errors = res.map((r) => r.error).filter(Boolean);
@@ -638,7 +626,6 @@
       $('.app').prepend(box);
     }
 
-    $('#deptName').textContent = state.data.tt.department ? `${state.data.tt.department} · 한국폴리텍대학 서울강서캠퍼스` : '한국폴리텍대학 서울강서캠퍼스';
     bind();
     renderCalendar();
     renderMonthList();
