@@ -24,11 +24,11 @@
       "listed": true
     },
     {
-      "title": "KeyClick (키클릭)",
-      "path": "programs/key-click-helper/key-click-helper.html",
+      "title": "따라쟁이 매크로",
+      "path": "programs/copy-cat-macro/copy-cat-macro.html",
       "category": "prog",
       "date": "2026-12-09",
-      "desc": "키보드 입력 및 마우스 클릭 유틸리티 (무설치 실행 파일 및 readme.txt 포함)",
+      "desc": "키보드 입력 및 마우스 클릭 녹화/실행 (무설치 실행 파일 및 사용 설명서.txt 포함)",
       "listed": true
     },
     {
