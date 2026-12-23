@@ -32,11 +32,11 @@
       "listed": true
     },
     {
-      "title": "LabCast 실습실 화면 공유",
-      "path": "programs/lab-screen-share/lab-screen-share.html",
+      "title": "화면 공유",
+      "path": "programs/screen-share/screen-share.html",
       "category": "prog",
       "date": "2026-12-08",
-      "desc": "실습실에서 한 명의 화면을 여러 PC로 실시간 공유 (서버/클라이언트 실행 파일)",
+      "desc": "화면을 여러 PC로 실시간 공유 (서버/클라이언트 실행 파일)",
       "listed": true
     },
     {
