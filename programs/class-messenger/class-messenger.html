@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!-- 경로: programs/key-click-helper/key-click-helper.html -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>class-messenger - 강의실 메신저</title>
+  <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "맑은 고딕", sans-serif;
+            background-color: #f8f9fa;
+            color: #212529;
+            line-height: 1.65;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 30px 25px;
+        }
+
+        .top-nav {
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #495057;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            background: #fff;
+        }
+
+        .back-btn:hover {
+            background: #f1f3f5;
+        }
+
+        .post-header {
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: #e7f5ff;
+            color: #1971c2;
+            margin-bottom: 8px;
+        }
+
+        .post-header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 6px;
+        }
+
+        .post-meta {
+            font-size: 0.85rem;
+            color: #868e96;
+        }
+
+        /* 다운로드 박스 */
+        .download-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background: #1971c2;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 12px 28px;
+            border-radius: 6px;
+            transition: background 0.15s;
+        }
+
+        .download-btn:hover {
+            background: #1864ab;
+        }
+
+        .download-note {
+            margin-top: 10px;
+            font-size: 0.85rem;
+            color: #495057;
+        }
+
+        .zip-contents {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 10px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            color: #334155;
+            font-family: monospace;
+        }
+
+        /* 본문 설명 */
+        h2 {
+            font-size: 1.15rem;
+            margin: 22px 0 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .alert-box {
+            background: #fff9db;
+            border-left: 4px solid #fcc419;
+            padding: 12px 15px;
+            font-size: 0.88rem;
+            color: #495057;
+            margin-top: 20px;
+            border-radius: 0 6px 6px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <nav class="nav-back">
+      <a href="../../">← 목록으로 돌아가기</a>
+    </nav>
+
+    <header class="post-header">
+      <span class="badge">프로그램</span>
+      <h1 class="post-title">강의실 메신저</h1>
+      <div class="post-meta">등록일: 2026-12-26 | 환경: Windows 10 / 11 (무설치 ZIP 패키지)</div>
+    </header>
+
+    <section class="download-box">
+      <a href="downloads/class-messenger.zip" class="btn-download" download="class-messenger.zip">프로그램 다운로드 (class-messenger.zip)</a>
+      <p class="download-desc">같은 네트워크에서 글, 주소, 파일을 쉽고 빠르게 나누는 강의실용 메신저입니다.</p>
+      <p class="download-files">포함 파일: class-messenger-server.exe, class-messenger-client.exe, 사용 설명서.txt</p>
+    </section>
+
+    <section class="content-section">
+      <h2>주요 특징</h2>
+      <ul class="feature-list">
+        <li><strong>빠른 자료 공유:</strong> 글, 긴 글, 인터넷 주소, 사진, 영상, 파일을 바로 주고받을 수 있습니다.</li>
+        <li><strong>전체·그룹·1:1 대화:</strong> 전체 채팅방은 물론 원하는 사람끼리 방을 만들 수 있습니다.</li>
+        <li><strong>교수님 자료방:</strong> 지정한 PC에서만 올리고 모두가 내려받는 방을 만들 수 있습니다.</li>
+        <li><strong>휴대폰 연결:</strong> QR 코드나 주소로 접속하며, 폰에는 앱을 설치하지 않아도 됩니다.</li>
+        <li><strong>가입 없이 사용:</strong> 아이디와 비밀번호 없이 바로 접속합니다.</li>
+      </ul>
+    </section>
+
+    <section class="content-section">
+      <h2>사용 방법</h2>
+      <ul class="guide-list">
+        <li>다운로드한 <strong>class-messenger.zip</strong> 파일의 압축을 원하는 폴더에 풉니다.</li>
+        <li>한 대의 PC에서 <strong>class-messenger-server.exe</strong>를 실행합니다. 방화벽 창이 뜨면 허용합니다.</li>
+        <li>각 PC에서 <strong>class-messenger-client.exe</strong>를 실행하면 서버를 자동으로 찾아 접속합니다.</li>
+        <li>휴대폰은 PC 화면의 <strong>폰 연결</strong> QR 코드를 찍습니다. 같은 와이파이에 연결하고 LTE/5G는 꺼 주세요.</li>
+        <li>자세한 사용법은 동봉된 <strong>사용 설명서.txt</strong>를 확인합니다.</li>
+        <li>클라이언트 화면이 나오지 않으면 <strong>Microsoft Edge WebView2 런타임</strong>을 설치합니다.</li>
+      </ul>
+    </section>
+
+    <section class="notice-box">
+      <p class="notice-title"><strong>※ Windows PC 보호 창이 뜨는 경우:</strong></p>
+      <p class="notice-text">
+        개인 제작 실행 파일이므로 첫 실행 시 파란색 경고창이 나타날 수 있습니다. 
+        창 왼쪽의 <strong>[추가 정보]</strong> 를 누른 뒤 아래에 나타나는 <strong>[실행]</strong> 버튼을 클릭하시면 정상 실행됩니다.
+      </p>
+      <p class="notice-title"><strong>※ 사용 시 주의:</strong></p>
+      <p class="notice-text">
+        통신이 암호화되지 않으므로 개인정보나 시험지처럼 중요한 자료는 올리지 마세요.
+      </p>
+    </section>
+  </div>
+
+</body>
+</html>

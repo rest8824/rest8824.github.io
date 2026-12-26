@@ -8,6 +8,14 @@
   },
   "posts": [
     {
+      "title": "강의실 메신저",
+      "path": "programs/class-messenger/class-messenger.html",
+      "category": "prog",
+      "date": "2026-12-26",
+      "desc": "수업 자료, 주소, 긴 글, 파일을 쉽고 빠르게 나누는 프로그램 입니다.",
+      "listed": true
+    },
+    {
       "title": "화면 가리개",
       "path": "programs/screen-cover/screen-cover.html",
       "category": "prog",
