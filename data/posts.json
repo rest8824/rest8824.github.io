@@ -8,6 +8,14 @@
   },
   "posts": [
     {
+      "title": "웃긴 축구 2027",
+      "path": "programs/funny-soccer-2027/funny-soccer-2027.html",
+      "category": "game",
+      "date": "2026-12-28",
+      "desc": "동그라미를 눌러 슛! 16강부터 결승까지 (무설치 실행 파일 및 사용설명서.txt 포함)",
+      "listed": true
+    },
+    {
       "title": "강의실 메신저",
       "path": "programs/class-messenger/class-messenger.html",
       "category": "prog",
