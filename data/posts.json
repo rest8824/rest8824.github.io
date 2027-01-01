@@ -8,6 +8,14 @@
   },
   "posts": [
     {
+      "title": "가출한 냥이",
+      "path": "programs/runaway-nyangi/runaway-nyangi.html",
+      "category": "game",
+      "date": "2027-01-01",
+      "desc": "가출한 냥이를 찾아 떠나는 3D 미니 게임 모음 (무설치 실행 파일 포함)",
+      "listed": true
+    },
+    {
       "title": "웃긴 축구 2027",
       "path": "programs/funny-soccer-2027/funny-soccer-2027.html",
       "category": "game",
